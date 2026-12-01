@@ -1,0 +1,322 @@
+/* FitFair - Gym Membership Freeze & Dispute Management System
+   Color Palette: Deep Navy (#0f172a, #1e3a8a), Crisp White, Teal Accent (#0d9488, #14b8a6) */
+
+:root {
+  --ff-navy-dark: #0f172a;
+  --ff-navy: #1e3a8a;
+  --ff-navy-light: #2563eb;
+  --ff-teal: #0d9488;
+  --ff-teal-light: #14b8a6;
+  --ff-teal-subtle: #ccfbf1;
+  --ff-bg: #f8fafc;
+  --ff-card-bg: #ffffff;
+  --ff-border: #e2e8f0;
+  --ff-text-main: #1e293b;
+  --ff-text-muted: #64748b;
+  --ff-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ff-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ff-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --ff-radius: 10px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--ff-bg);
+  color: var(--ff-text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar-fitfair {
+  background: linear-gradient(135deg, var(--ff-navy-dark) 0%, var(--ff-navy) 100%);
+  box-shadow: var(--ff-shadow);
+  padding: 0.85rem 1.5rem;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-badge {
+  background: var(--ff-teal);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.nav-link {
+  color: #e2e8f0 !important;
+  font-weight: 500;
+  transition: color 0.2s, background-color 0.2s;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* User Badge in Nav */
+.user-pill {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-role-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.role-badge-member { background-color: #3b82f6; color: white; }
+.role-badge-staff { background-color: var(--ff-teal); color: white; }
+.role-badge-admin { background-color: #f59e0b; color: white; }
+
+/* Dashboard Cards */
+.card-ff {
+  background: var(--ff-card-bg);
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius);
+  box-shadow: var(--ff-shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.card-ff:hover {
+  box-shadow: var(--ff-shadow);
+}
+
+.card-ff-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--ff-border);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-ff-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ff-navy-dark);
+}
+
+/* Stat Cards */
+.stat-card {
+  padding: 1.25rem;
+  border-left: 4px solid var(--ff-teal);
+  position: relative;
+}
+.stat-card.stat-navy { border-left-color: var(--ff-navy); }
+.stat-card.stat-teal { border-left-color: var(--ff-teal); }
+.stat-card.stat-amber { border-left-color: #f59e0b; }
+.stat-card.stat-emerald { border-left-color: #10b981; }
+.stat-card.stat-rose { border-left-color: #f43f5e; }
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--ff-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ff-navy-dark);
+  line-height: 1.2;
+}
+
+.stat-subtext {
+  font-size: 0.8rem;
+  color: var(--ff-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Membership Highlight Box */
+.membership-banner {
+  background: linear-gradient(135deg, var(--ff-navy-dark) 0%, var(--ff-navy) 100%);
+  color: white;
+  border-radius: var(--ff-radius);
+  padding: 1.75rem;
+  box-shadow: var(--ff-shadow);
+  margin-bottom: 1.5rem;
+}
+
+.membership-banner .plan-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.membership-banner .dates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* Status Badges */
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.status-active { background-color: #d1fae5; color: #065f46; }
+.status-frozen { background-color: #e0f2fe; color: #0369a1; }
+.status-pending { background-color: #fef3c7; color: #92400e; }
+.status-approved { background-color: #dcfce7; color: #166534; }
+.status-rejected { background-color: #fee2e2; color: #991b1b; }
+.status-cancelled { background-color: #f1f5f9; color: #475569; }
+.status-open { background-color: #fef9c3; color: #854d0e; }
+.status-under-review { background-color: #e0e7ff; color: #3730a3; }
+.status-resolved { background-color: #d1fae5; color: #065f46; }
+
+/* Buttons */
+.btn-primary-ff {
+  background-color: var(--ff-navy);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.btn-primary-ff:hover {
+  background-color: var(--ff-navy-dark);
+  color: #ffffff;
+}
+
+.btn-teal-ff {
+  background-color: var(--ff-teal);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+.btn-teal-ff:hover {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.btn-outline-ff {
+  border: 1px solid var(--ff-border);
+  background: white;
+  color: var(--ff-navy-dark);
+  font-weight: 500;
+  border-radius: 6px;
+}
+.btn-outline-ff:hover {
+  background: #f1f5f9;
+}
+
+/* Tables */
+.table-ff {
+  margin-bottom: 0;
+}
+.table-ff th {
+  background-color: #f8fafc;
+  color: var(--ff-text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-top: none;
+  border-bottom: 1px solid var(--ff-border);
+  padding: 0.85rem 1rem;
+}
+.table-ff td {
+  padding: 0.95rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ff-border);
+  font-size: 0.925rem;
+}
+.table-ff tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Timeline for Membership Audit */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  list-style: none;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.6rem;
+  width: 2px;
+  background-color: var(--ff-border);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 0.25rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--ff-teal);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--ff-teal);
+}
+.timeline-item.initial .timeline-marker { background-color: var(--ff-navy); box-shadow: 0 0 0 2px var(--ff-navy); }
+.timeline-content {
+  background: #ffffff;
+  border: 1px solid var(--ff-border);
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+}
+
+/* Toast Container */
+#toastContainer {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1080;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  background: white;
+  border-top: 1px solid var(--ff-border);
+  padding: 1.25rem 0;
+  color: var(--ff-text-muted);
+  font-size: 0.875rem;
+}

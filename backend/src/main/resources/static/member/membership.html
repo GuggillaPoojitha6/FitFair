@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Membership & Audit History — FitFair</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- Member Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-fitfair">
+        <div class="container">
+            <a class="navbar-brand" href="/member/dashboard.html">
+                <i class="bi bi-shield-check text-info"></i> FitFair
+                <span class="brand-badge">Member</span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/member/dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/member/membership.html"><i class="bi bi-card-checklist"></i> My Membership</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/member/request-freeze.html"><i class="bi bi-snow"></i> Request Freeze</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/member/freeze-history.html"><i class="bi bi-clock-history"></i> Freeze History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/member/disputes.html"><i class="bi bi-chat-square-dots"></i> Disputes</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div id="navUserPill" class="user-pill">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="navUserDisplay">Member</span>
+                        <span id="navUserRole" class="user-role-badge role-badge-member">Member</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light btn-logout"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold text-dark mb-1">My Membership & Audit History</h4>
+                <p class="text-muted small mb-0">Transparent tracking of your original plan dates and verified freeze extensions.</p>
+            </div>
+            <a href="/member/request-freeze.html" class="btn btn-teal-ff btn-sm">
+                <i class="bi bi-snow"></i> Request Freeze
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <!-- Membership Specs Card -->
+            <div class="col-lg-5">
+                <div class="card-ff p-4 mb-4">
+                    <h5 class="fw-bold text-navy-dark mb-3"><i class="bi bi-card-heading text-primary me-2"></i>Subscription Details</h5>
+                    <table class="table table-borderless small mb-0">
+                        <tr>
+                            <td class="text-muted">Membership ID:</td>
+                            <td class="fw-bold font-monospace text-end" id="memNumber">—</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Plan Name:</td>
+                            <td class="fw-bold text-end" id="planName">—</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Subscription Status:</td>
+                            <td class="text-end" id="memStatus">—</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Start Date:</td>
+                            <td class="fw-bold text-end" id="startDate">—</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Original Expiry Date:</td>
+                            <td class="fw-bold text-end" id="origExpiry">—</td>
+                        </tr>
+                        <tr class="table-light">
+                            <td class="text-muted fw-semibold">Current Revised Expiry:</td>
+                            <td class="fw-bold fs-6 text-end text-success" id="revisedExpiry">—</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Total Days Extended:</td>
+                            <td class="fw-bold text-end text-info" id="daysExtended">0 Days</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Freeze Days Used:</td>
+                            <td class="fw-bold text-end" id="freezeDaysUsed">0 Days</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="card-ff p-4 bg-light border">
+                    <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-lock-fill text-success"></i> Audit Integrity Guarantee</h6>
+                    <p class="text-muted small mb-0">
+                        All expiry date modifications are stored in an append-only database table. Staff approvals create verifiable records containing the actor username, timestamp, and explanation.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Immutable Timeline -->
+            <div class="col-lg-7">
+                <div class="card-ff p-4">
+                    <h5 class="fw-bold text-navy-dark mb-4"><i class="bi bi-journal-text text-secondary me-2"></i>Membership Audit Trail</h5>
+                    <div id="timelineContainer">
+                        <p class="text-muted text-center py-4">Loading audit timeline...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span class="text-muted small">FitFair &copy; 2026 — Membership & Audit Timeline.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth(['ROLE_MEMBER']);
+            if (!user) return;
+
+            loadMembershipAndHistory();
+        });
+
+        async function loadMembershipAndHistory() {
+            try {
+                const memRes = await api.memberships.me();
+                if (!memRes || !memRes.data) throw new Error('No active membership found');
+
+                const mem = memRes.data;
+                document.getElementById('memNumber').textContent = mem.membershipNumber;
+                document.getElementById('planName').textContent = mem.planName;
+                document.getElementById('memStatus').innerHTML = statusBadge(mem.status);
+                document.getElementById('startDate').textContent = formatDate(mem.startDate);
+                document.getElementById('origExpiry').textContent = formatDate(mem.originalExpiryDate);
+                document.getElementById('revisedExpiry').textContent = formatDate(mem.expiryDate);
+                document.getElementById('daysExtended').textContent = '+' + (mem.daysExtended || 0) + ' Days';
+                document.getElementById('freezeDaysUsed').textContent = mem.totalFreezeDaysUsed + ' Days';
+
+                // Load History
+                const histRes = await api.memberships.history(mem.id);
+                renderTimeline(histRes.data || []);
+            } catch (err) {
+                console.error(err);
+                document.getElementById('timelineContainer').innerHTML = `<div class="alert alert-warning">${err.message}</div>`;
+            }
+        }
+
+        function renderTimeline(records) {
+            const container = document.getElementById('timelineContainer');
+            if (!records || records.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center py-3">No history records yet.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="timeline">
+                    ${records.map(r => {
+                        const isInitial = r.actionType === 'INITIAL_CREATION';
+                        return `
+                            <div class="timeline-item ${isInitial ? 'initial' : ''}">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="badge ${isInitial ? 'bg-primary' : 'bg-success'} text-uppercase">
+                                            ${r.actionType.replace('_', ' ')}
+                                        </span>
+                                        <small class="text-muted">${formatDateTime(r.timestamp)}</small>
+                                    </div>
+                                    <p class="mb-2 fw-medium text-dark">${r.explanation}</p>
+                                    <div class="small text-muted d-flex flex-wrap gap-3">
+                                        <span>Previous Expiry: <strong>${formatDate(r.previousExpiryDate)}</strong></span>
+                                        <span>New Expiry: <strong class="text-primary">${formatDate(r.newExpiryDate)}</strong></span>
+                                        <span>Days Added: <strong class="text-success">+${r.daysAdded}</strong></span>
+                                        <span>Actor: <strong>${r.actorUsername} (${r.actorRole})</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

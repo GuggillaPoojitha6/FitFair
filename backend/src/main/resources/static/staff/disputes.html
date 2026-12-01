@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispute Management — FitFair Staff</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- Staff Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-fitfair">
+        <div class="container">
+            <a class="navbar-brand" href="/staff/dashboard.html">
+                <i class="bi bi-shield-check text-info"></i> FitFair
+                <span class="brand-badge bg-teal">Staff Hub</span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/staff/dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/staff/pending-requests.html"><i class="bi bi-hourglass-split"></i> Pending Freezes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/staff/disputes.html"><i class="bi bi-exclamation-octagon"></i> Disputes</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div id="navUserPill" class="user-pill">
+                        <i class="bi bi-person-badge"></i>
+                        <span id="navUserDisplay">Staff</span>
+                        <span id="navUserRole" class="user-role-badge role-badge-staff">Staff</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light btn-logout"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h4 class="fw-bold text-dark mb-1">Gym Dispute Review & Resolution</h4>
+                <p class="text-muted small mb-0">Investigate member claims regarding freeze calculations and document transparent decisions.</p>
+            </div>
+            <a href="/staff/dashboard.html" class="btn btn-outline-ff btn-sm">&larr; Staff Dashboard</a>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card-ff p-3 mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-secondary active" onclick="filterDisputes('ALL', this)">All</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="filterDisputes('OPEN', this)">Open</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="filterDisputes('UNDER_REVIEW', this)">Under Review</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="filterDisputes('RESOLVED', this)">Resolved</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="filterDisputes('REJECTED', this)">Rejected</button>
+                </div>
+                <div class="small text-muted">
+                    Total Disputes: <strong id="totalCount">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="card-ff">
+            <div class="table-responsive">
+                <table class="table table-ff align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Dispute #</th>
+                            <th>Member</th>
+                            <th>Subject & Description</th>
+                            <th>Related Freeze</th>
+                            <th>Status</th>
+                            <th>Assigned Staff</th>
+                            <th>Resolution Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="disputesTableBody">
+                        <tr><td colspan="8" class="text-center text-muted py-4">Loading disputes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resolve Dispute Modal -->
+    <div class="modal fade" id="resolveModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="resolveModalTitle">Resolve Dispute</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="resolveAlert" class="alert alert-danger d-none"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Decision Outcome *</label>
+                        <select id="resolveStatus" class="form-select form-select-sm">
+                            <option value="RESOLVED">RESOLVED (Claim validated / adjusted)</option>
+                            <option value="REJECTED">REJECTED (Original decision upheld)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Resolution Remarks (Mandatory) *</label>
+                        <textarea id="resolveRemarks" class="form-control" rows="4" placeholder="Explain the investigation outcome, policy reasoning, and action taken..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="submitResolutionBtn" class="btn btn-primary-ff btn-sm">Finalize Resolution</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span class="text-muted small">FitFair &copy; 2026 — Dispute Resolution Module.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        let allDisputes = [];
+        let currentFilter = 'ALL';
+        let activeDisputeId = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth(['ROLE_STAFF', 'ROLE_ADMIN']);
+            if (!user) return;
+
+            loadDisputes();
+        });
+
+        async function loadDisputes() {
+            const tbody = document.getElementById('disputesTableBody');
+            try {
+                const res = await api.staff.disputes();
+                allDisputes = (res && res.data) || [];
+                document.getElementById('totalCount').textContent = allDisputes.length;
+                renderDisputes();
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-danger text-center py-4">${err.message}</td></tr>`;
+            }
+        }
+
+        function filterDisputes(status, btn) {
+            currentFilter = status;
+            document.querySelectorAll('.btn-group .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderDisputes();
+        }
+
+        function renderDisputes() {
+            const tbody = document.getElementById('disputesTableBody');
+            const filtered = currentFilter === 'ALL' ? allDisputes : allDisputes.filter(d => d.status === currentFilter);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">No ${currentFilter === 'ALL' ? '' : currentFilter.toLowerCase()} disputes found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(d => {
+                const isFinal = d.status === 'RESOLVED' || d.status === 'REJECTED';
+                const canAssign = d.status === 'OPEN';
+
+                return `
+                    <tr>
+                        <td class="fw-bold font-monospace">${d.disputeNumber}</td>
+                        <td>
+                            <div class="fw-semibold text-dark">${d.memberFullName}</div>
+                            <small class="text-muted">${d.memberEmail}</small>
+                        </td>
+                        <td>
+                            <div class="fw-semibold text-dark">${d.title}</div>
+                            <small class="text-muted text-truncate d-block" style="max-width: 250px;" title="${d.description}">${d.description}</small>
+                        </td>
+                        <td>${d.freezeRequestNumber ? `<span class="badge bg-light text-dark border">${d.freezeRequestNumber}</span>` : '<span class="text-muted small">General</span>'}</td>
+                        <td>${statusBadge(d.status)}</td>
+                        <td>${d.assignedStaffName ? `<span class="badge bg-light text-dark border">${d.assignedStaffName}</span>` : '<span class="text-muted small">Unassigned</span>'}</td>
+                        <td>
+                            ${d.resolutionRemarks ? `
+                                <div class="small fw-semibold text-dark">${d.resolutionRemarks}</div>
+                                <small class="text-muted">${formatDateTime(d.resolutionTimestamp)}</small>
+                            ` : '<span class="text-muted small">—</span>'}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                ${canAssign ? `<button class="btn btn-sm btn-outline-primary" onclick="assignToMe(${d.id})">Take</button>` : ''}
+                                ${!isFinal ? `<button class="btn btn-sm btn-success" onclick="openResolveModal(${d.id})">Resolve</button>` : '<span class="badge bg-light text-muted border">Completed</span>'}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function assignToMe(id) {
+            try {
+                await api.staff.assignDispute(id);
+                showToast('Dispute assigned to you (Status: UNDER REVIEW)', 'success');
+                loadDisputes();
+            } catch (err) {
+                showToast(err.message || 'Failed to assign dispute', 'danger');
+            }
+        }
+
+        function openResolveModal(id) {
+            const d = allDisputes.find(x => x.id === id);
+            if (!d) return;
+
+            activeDisputeId = id;
+            document.getElementById('resolveModalTitle').textContent = `Resolve Dispute: ${d.disputeNumber}`;
+            document.getElementById('resolveRemarks').value = '';
+            document.getElementById('resolveAlert').classList.add('d-none');
+
+            const modal = new bootstrap.Modal(document.getElementById('resolveModal'));
+            modal.show();
+        }
+
+        document.getElementById('submitResolutionBtn').addEventListener('click', async () => {
+            const status = document.getElementById('resolveStatus').value;
+            const remarks = document.getElementById('resolveRemarks').value.trim();
+            const alertBox = document.getElementById('resolveAlert');
+
+            if (!remarks) {
+                alertBox.textContent = 'Resolution remarks are mandatory.';
+                alertBox.classList.remove('d-none');
+                return;
+            }
+
+            try {
+                await api.staff.resolveDispute(activeDisputeId, status, remarks);
+                showToast('Dispute finalized successfully', 'success');
+                bootstrap.Modal.getInstance(document.getElementById('resolveModal')).hide();
+                loadDisputes();
+            } catch (err) {
+                alertBox.textContent = err.message || 'Resolution failed';
+                alertBox.classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

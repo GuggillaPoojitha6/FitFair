@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Membership Freeze — FitFair</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- Member Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-fitfair">
+        <div class="container">
+            <a class="navbar-brand" href="/member/dashboard.html">
+                <i class="bi bi-shield-check text-info"></i> FitFair
+                <span class="brand-badge">Member</span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/member/dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/member/membership.html"><i class="bi bi-card-checklist"></i> My Membership</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/member/request-freeze.html"><i class="bi bi-snow"></i> Request Freeze</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/member/freeze-history.html"><i class="bi bi-clock-history"></i> Freeze History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/member/disputes.html"><i class="bi bi-chat-square-dots"></i> Disputes</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div id="navUserPill" class="user-pill">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="navUserDisplay">Member</span>
+                        <span id="navUserRole" class="user-role-badge role-badge-member">Member</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light btn-logout"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold text-dark mb-1">Submit Membership Freeze Request</h4>
+                        <p class="text-muted small mb-0">Pause your gym membership during illness, travel, or exams without losing paid days.</p>
+                    </div>
+                    <a href="/member/dashboard.html" class="btn btn-outline-ff btn-sm">
+                        &larr; Back to Dashboard
+                    </a>
+                </div>
+
+                <!-- Policy Summary Banner -->
+                <div class="card-ff p-3 mb-4 bg-light border">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-check text-teal fs-4"></i>
+                            <div>
+                                <strong class="small text-dark">Active Freeze Policy Limits:</strong>
+                                <div class="text-muted small">
+                                    Max per request: <strong id="lblMaxRequest">30</strong> days |
+                                    Annual allowance: <strong id="lblMaxTotal">60</strong> days |
+                                    Min advance notice: <strong id="lblMinNotice">1</strong> day(s)
+                                </div>
+                            </div>
+                        </div>
+                        <span class="badge bg-white text-secondary border px-3 py-2">
+                            Remaining Allowance: <strong class="text-teal" id="lblRemainingDays">—</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Request Form Card -->
+                <div class="card-ff p-4 shadow-sm">
+                    <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                    <form id="freezeForm">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary small">Freeze Start Date *</label>
+                                <input type="date" id="startDate" class="form-control" required>
+                                <div class="form-text">Must be at least <span id="helpAdvanceNotice">1</span> day(s) in advance.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary small">Freeze End Date *</label>
+                                <input type="date" id="endDate" class="form-control" required>
+                                <div class="form-text">Both start and end dates are inclusive.</div>
+                            </div>
+                        </div>
+
+                        <!-- Live Calculation Preview Box -->
+                        <div id="calcPreviewBox" class="p-3 rounded mb-3 border bg-light d-none">
+                            <div class="row align-items-center">
+                                <div class="col-sm-6">
+                                    <span class="text-muted small text-uppercase">Requested Duration:</span>
+                                    <div class="fs-4 fw-bold text-teal" id="previewDays">0 Days</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <span class="text-muted small text-uppercase">Projected Expiry if Approved:</span>
+                                    <div class="fs-5 fw-bold text-dark" id="previewExpiry">—</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary small">Reason for Freeze *</label>
+                            <textarea id="reason" class="form-control" rows="3" required placeholder="Specify why you are pausing your membership (e.g., Medical recovery, semester exams, business travel)"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary small">Supporting Documentation / Reference</label>
+                            <input type="text" id="supportingDoc" class="form-control" placeholder="e.g. Doctor note ref #104, flight booking PNR, or exam roll number">
+                            <div class="form-text" id="docHelpText">Optional unless required by current policy.</div>
+                        </div>
+
+                        <div class="alert alert-warning small d-flex align-items-center gap-2 mb-4">
+                            <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                            <div>
+                                Submitting a request places it in <strong>PENDING</strong> status. Your membership expiry date will only be extended once staff approves the request.
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/member/dashboard.html" class="btn btn-outline-ff px-4">Cancel</a>
+                            <button type="submit" id="submitBtn" class="btn btn-teal-ff px-4 fw-semibold">
+                                <span id="btnText"><i class="bi bi-send"></i> Submit Freeze Request</span>
+                                <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span class="text-muted small">FitFair &copy; 2026 — Freeze Submission.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        let currentMembership = null;
+        let currentPolicy = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth(['ROLE_MEMBER']);
+            if (!user) return;
+
+            await loadData();
+            setupDateInputs();
+        });
+
+        async function loadData() {
+            try {
+                const [memRes, polRes] = await Promise.all([
+                    api.memberships.me(),
+                    api.freezes.policy()
+                ]);
+
+                if (memRes && memRes.data) {
+                    currentMembership = memRes.data;
+                }
+                if (polRes && polRes.data) {
+                    currentPolicy = polRes.data;
+                    document.getElementById('lblMaxRequest').textContent = currentPolicy.maxFreezeDaysPerRequest;
+                    document.getElementById('lblMaxTotal').textContent = currentPolicy.maxTotalFreezeDaysPerMembership;
+                    document.getElementById('lblMinNotice').textContent = currentPolicy.minAdvanceNoticeDays;
+                    document.getElementById('helpAdvanceNotice').textContent = currentPolicy.minAdvanceNoticeDays;
+
+                    if (currentPolicy.supportingDocumentRequired) {
+                        document.getElementById('supportingDoc').required = true;
+                        document.getElementById('docHelpText').textContent = 'MANDATORY under current gym policy.';
+                        document.getElementById('docHelpText').classList.add('text-danger');
+                    }
+                }
+
+                if (currentMembership && currentPolicy) {
+                    const remaining = Math.max(0, currentPolicy.maxTotalFreezeDaysPerMembership - currentMembership.totalFreezeDaysUsed);
+                    document.getElementById('lblRemainingDays').textContent = remaining + ' Days';
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('formAlert').textContent = 'Failed to load membership or policy: ' + err.message;
+                document.getElementById('formAlert').classList.remove('d-none');
+            }
+        }
+
+        function setupDateInputs() {
+            const startInput = document.getElementById('startDate');
+            const endInput = document.getElementById('endDate');
+
+            const minNoticeDays = (currentPolicy && currentPolicy.minAdvanceNoticeDays) || 1;
+            const minDate = new Date();
+            minDate.setDate(minDate.getDate() + minNoticeDays);
+            const minDateStr = minDate.toISOString().split('T')[0];
+            startInput.min = minDateStr;
+            endInput.min = minDateStr;
+
+            startInput.addEventListener('change', updateCalculation);
+            endInput.addEventListener('change', updateCalculation);
+        }
+
+        function updateCalculation() {
+            const startVal = document.getElementById('startDate').value;
+            const endVal = document.getElementById('endDate').value;
+            const previewBox = document.getElementById('calcPreviewBox');
+
+            if (!startVal || !endVal) {
+                previewBox.classList.add('d-none');
+                return;
+            }
+
+            const start = new Date(startVal + 'T00:00:00');
+            const end = new Date(endVal + 'T00:00:00');
+
+            if (start > end) {
+                previewBox.classList.remove('d-none');
+                document.getElementById('previewDays').innerHTML = '<span class="text-danger fs-6">Invalid Range (End before Start)</span>';
+                document.getElementById('previewExpiry').textContent = '—';
+                return;
+            }
+
+            const diffTime = Math.abs(end - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+            previewBox.classList.remove('d-none');
+            document.getElementById('previewDays').textContent = `${diffDays} Day(s) Inclusive`;
+
+            if (currentMembership && currentMembership.expiryDate) {
+                const currentExp = new Date(currentMembership.expiryDate + 'T00:00:00');
+                currentExp.setDate(currentExp.getDate() + diffDays);
+                document.getElementById('previewExpiry').textContent = currentExp.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            }
+        }
+
+        document.getElementById('freezeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alertBox = document.getElementById('formAlert');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+
+            alertBox.classList.add('d-none');
+            submitBtn.disabled = true;
+            btnText.textContent = 'Submitting...';
+            btnSpinner.classList.remove('d-none');
+
+            const payload = {
+                membershipId: currentMembership ? currentMembership.id : null,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                reason: document.getElementById('reason').value.trim(),
+                supportingDocumentNote: document.getElementById('supportingDoc').value.trim() || null
+            };
+
+            try {
+                const res = await api.freezes.create(payload);
+                if (res && res.success) {
+                    showToast('Freeze request submitted successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/member/freeze-history.html';
+                    }, 800);
+                } else {
+                    throw new Error(res.message || 'Submission failed');
+                }
+            } catch (err) {
+                alertBox.textContent = err.message || 'Failed to submit freeze request';
+                alertBox.classList.remove('d-none');
+                submitBtn.disabled = false;
+                btnText.innerHTML = '<i class="bi bi-send"></i> Submit Freeze Request';
+                btnSpinner.classList.add('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Request Details — FitFair Staff</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- Staff Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-fitfair">
+        <div class="container">
+            <a class="navbar-brand" href="/staff/dashboard.html">
+                <i class="bi bi-shield-check text-info"></i> FitFair
+                <span class="brand-badge bg-teal">Staff Hub</span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/staff/dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/staff/pending-requests.html"><i class="bi bi-hourglass-split"></i> Pending Freezes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/staff/disputes.html"><i class="bi bi-exclamation-octagon"></i> Disputes</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div id="navUserPill" class="user-pill">
+                        <i class="bi bi-person-badge"></i>
+                        <span id="navUserDisplay">Staff</span>
+                        <span id="navUserRole" class="user-role-badge role-badge-staff">Staff</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light btn-logout"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <a href="/staff/pending-requests.html" class="text-decoration-none small text-muted">&larr; Back to Pending Queue</a>
+                <h4 class="fw-bold text-dark mt-1 mb-0">Freeze Request Review: <span id="headerReqNum" class="font-monospace text-primary">—</span></h4>
+            </div>
+            <div id="statusBadgeContainer">
+                <span class="status-badge status-pending">Loading...</span>
+            </div>
+        </div>
+
+        <div id="alertBox" class="alert alert-danger d-none"></div>
+
+        <div class="row g-4">
+            <!-- Left Column: Request & Member Details -->
+            <div class="col-lg-7">
+                <!-- Request Specifics -->
+                <div class="card-ff p-4 mb-4">
+                    <h5 class="fw-bold text-navy-dark mb-3"><i class="bi bi-calendar-event text-teal me-2"></i>Freeze Application Specifics</h5>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <span class="text-muted small">Freeze Start Date:</span>
+                            <div class="fw-bold fs-6" id="reqStart">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <span class="text-muted small">Freeze End Date:</span>
+                            <div class="fw-bold fs-6" id="reqEnd">—</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <span class="text-muted small">Inclusive Calendar Days:</span>
+                            <div><span class="badge bg-primary fs-6" id="reqDays">0 Days</span></div>
+                        </div>
+                        <div class="col-sm-6">
+                            <span class="text-muted small">Submitted Timestamp:</span>
+                            <div class="small fw-semibold" id="reqSubmitted">—</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="text-muted small">Reason for Pause:</span>
+                        <div class="p-3 bg-light rounded fst-italic text-dark mt-1" id="reqReason">—</div>
+                    </div>
+
+                    <div>
+                        <span class="text-muted small">Supporting Documentation / Notes:</span>
+                        <div class="fw-semibold text-secondary mt-1" id="reqDocs">None specified</div>
+                    </div>
+                </div>
+
+                <!-- Member & Plan Details -->
+                <div class="card-ff p-4">
+                    <h5 class="fw-bold text-navy-dark mb-3"><i class="bi bi-person-lines-fill text-primary me-2"></i>Affected Member & Subscription</h5>
+                    <table class="table table-sm table-borderless small mb-0">
+                        <tr><td class="text-muted">Member Name:</td><td class="fw-bold" id="memName">—</td></tr>
+                        <tr><td class="text-muted">Username / Email:</td><td id="memEmail">—</td></tr>
+                        <tr><td class="text-muted">Membership ID:</td><td class="fw-bold font-monospace" id="memNumber">—</td></tr>
+                        <tr><td class="text-muted">Plan Name:</td><td class="fw-bold" id="memPlan">—</td></tr>
+                        <tr><td class="text-muted">Current Expiry Date:</td><td class="fw-bold text-dark fs-6" id="memExpiry">—</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Column: Expiry Recalculation & Decision Panel -->
+            <div class="col-lg-5">
+                <!-- Live Expiry Math Preview Card -->
+                <div class="card-ff p-4 mb-4 border-2 border-teal" style="background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);">
+                    <h5 class="fw-bold text-teal mb-3"><i class="bi bi-calculator-fill me-2"></i>Expiry Recalculation Preview</h5>
+                    <div class="mb-2 d-flex justify-content-between">
+                        <span class="text-muted small">Current Expiry:</span>
+                        <span class="fw-semibold font-monospace" id="mathCurrent">—</span>
+                    </div>
+                    <div class="mb-2 d-flex justify-content-between">
+                        <span class="text-muted small">+ Approved Calendar Days:</span>
+                        <span class="badge bg-teal text-white fw-bold font-monospace" id="mathDays">+0 Days</span>
+                    </div>
+                    <hr class="my-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-dark small text-uppercase">Projected Revised Expiry:</span>
+                        <span class="fw-bold fs-5 text-success font-monospace" id="mathProjected">—</span>
+                    </div>
+                </div>
+
+                <!-- Decision Panel Card -->
+                <div class="card-ff p-4" id="decisionPanel">
+                    <h5 class="fw-bold text-navy-dark mb-3"><i class="bi bi-shield-shaded text-primary me-2"></i>Staff Decision</h5>
+
+                    <div id="alreadyProcessedAlert" class="alert alert-info d-none">
+                        This request has already been processed. Decision is final.
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Decision Remarks</label>
+                        <textarea id="staffRemarks" class="form-control" rows="3" placeholder="Enter remarks (Mandatory if rejecting)..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="button" id="btnApprove" class="btn btn-success fw-semibold py-2">
+                            <i class="bi bi-check-circle"></i> Approve & Extend Expiry
+                        </button>
+                        <button type="button" id="btnReject" class="btn btn-outline-danger fw-semibold py-2">
+                            <i class="bi bi-x-circle"></i> Reject Request
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span class="text-muted small">FitFair &copy; 2026 — Staff Decision Hub.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        let currentRequest = null;
+        const urlParams = new URLSearchParams(window.location.search);
+        const reqId = urlParams.get('id');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth(['ROLE_STAFF', 'ROLE_ADMIN']);
+            if (!user) return;
+
+            if (!reqId) {
+                document.getElementById('alertBox').textContent = 'No request ID provided in URL';
+                document.getElementById('alertBox').classList.remove('d-none');
+                return;
+            }
+
+            loadRequest();
+        });
+
+        async function loadRequest() {
+            try {
+                const res = await api.staff.getFreeze(reqId);
+                if (!res || !res.data) throw new Error('Request not found');
+
+                currentRequest = res.data;
+                renderDetails(currentRequest);
+            } catch (err) {
+                document.getElementById('alertBox').textContent = err.message || 'Error loading request';
+                document.getElementById('alertBox').classList.remove('d-none');
+            }
+        }
+
+        function renderDetails(r) {
+            document.getElementById('headerReqNum').textContent = r.requestNumber;
+            document.getElementById('statusBadgeContainer').innerHTML = statusBadge(r.status);
+
+            document.getElementById('reqStart').textContent = formatDate(r.startDate);
+            document.getElementById('reqEnd').textContent = formatDate(r.endDate);
+            document.getElementById('reqDays').textContent = r.requestedDays + ' Days';
+            document.getElementById('reqSubmitted').textContent = formatDateTime(r.submissionTimestamp);
+            document.getElementById('reqReason').textContent = r.reason;
+            document.getElementById('reqDocs').textContent = r.supportingDocumentNote || 'None provided';
+
+            document.getElementById('memName').textContent = r.memberFullName;
+            document.getElementById('memEmail').textContent = `${r.memberUsername} (${r.memberEmail})`;
+            document.getElementById('memNumber').textContent = r.membershipNumber;
+            document.getElementById('memPlan').textContent = r.planName;
+            document.getElementById('memExpiry').textContent = formatDate(r.membershipExpiryDate);
+
+            // Expiry Math
+            document.getElementById('mathCurrent').textContent = formatDate(r.membershipExpiryDate);
+            document.getElementById('mathDays').textContent = `+${r.requestedDays} Days`;
+
+            if (r.membershipExpiryDate) {
+                const cur = new Date(r.membershipExpiryDate + 'T00:00:00');
+                cur.setDate(cur.getDate() + r.requestedDays);
+                document.getElementById('mathProjected').textContent = cur.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            }
+
+            // Already processed check
+            if (r.status !== 'PENDING') {
+                document.getElementById('alreadyProcessedAlert').classList.remove('d-none');
+                document.getElementById('staffRemarks').value = r.staffDecisionRemarks || '';
+                document.getElementById('staffRemarks').disabled = true;
+                document.getElementById('btnApprove').disabled = true;
+                document.getElementById('btnReject').disabled = true;
+            }
+        }
+
+        document.getElementById('btnApprove').addEventListener('click', async () => {
+            const remarks = document.getElementById('staffRemarks').value.trim();
+            if (!confirm(`Are you sure you want to approve request ${currentRequest.requestNumber} and extend expiry by ${currentRequest.requestedDays} days?`)) return;
+
+            try {
+                await api.staff.approveFreeze(currentRequest.id, remarks);
+                showToast('Freeze approved and membership extended successfully!', 'success');
+                setTimeout(() => { window.location.reload(); }, 800);
+            } catch (err) {
+                showToast(err.message || 'Approval failed', 'danger');
+            }
+        });
+
+        document.getElementById('btnReject').addEventListener('click', async () => {
+            const remarks = document.getElementById('staffRemarks').value.trim();
+            if (!remarks) {
+                alert('Remarks are mandatory when rejecting a freeze request.');
+                document.getElementById('staffRemarks').focus();
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to reject request ${currentRequest.requestNumber}? Expiry date will NOT be modified.`)) return;
+
+            try {
+                await api.staff.rejectFreeze(currentRequest.id, remarks);
+                showToast('Freeze request rejected', 'warning');
+                setTimeout(() => { window.location.reload(); }, 800);
+            } catch (err) {
+                showToast(err.message || 'Rejection failed', 'danger');
+            }
+        });
+    </script>
+</body>
+</html>
